@@ -5682,11 +5682,6 @@
       "actions": [
         {
           "kind": "settings",
-          "target": "UPDATES",
-          "label": "فتح التحديثات"
-        },
-        {
-          "kind": "settings",
           "target": "SETUP",
           "label": "مراجعة الإعداد"
         },
