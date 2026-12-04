@@ -41,17 +41,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.androidharness.app.data.AppSettings
 import com.androidharness.app.data.ScreenshotPolicy
-import com.androidharness.app.data.update.UpdateIntents
 import com.androidharness.app.ui.AppNav
 import com.androidharness.app.ui.common.RefreshRate
 import com.androidharness.app.ui.theme.HarnessTheme
-import com.androidharness.app.ui.update.UpdateDialog
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import java.io.File
 import com.androidharness.app.ui.common.Button
 
 class MainActivity : AppCompatActivity() {
@@ -74,13 +70,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         container = (application as HarnessApp).container
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                kotlinx.coroutines.delay(2_000)
-                container.updates.checkOnForeground()
-            }
-        }
-
         lifecycleScope.launch {
             if (container.settings.settings.first().notificationsEnabled && Build.VERSION.SDK_INT >= 33 &&
                 ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
@@ -184,38 +173,6 @@ class MainActivity : AppCompatActivity() {
                     com.androidharness.app.ui.common.StorageAccessPrompt()
                 }
 
-                // The one global update dialog, above everything else.
-                val step by container.updates.step.collectAsStateWithLifecycle()
-                UpdateDialog(
-                    step = step,
-                    onDismiss = { container.updates.dismiss() },
-                    onUpdate = {
-                        val s = container.updates.step.value
-                        val release = when (s) {
-                            is com.androidharness.app.data.update.UpdateManager.Step.Available -> s.release
-                            is com.androidharness.app.data.update.UpdateManager.Step.Error -> s.release
-                            else -> null
-                        }
-                        if (release != null) {
-                            kotlinx.coroutines.MainScope().launch {
-                                container.updates.startUpdate(
-                                    release,
-                                    onOpenSystemInstaller = { apk ->
-                                        UpdateIntents.installApk(this@MainActivity, apk)
-                                    },
-                                    onOpenUnknownSourcesSettings = {
-                                        UpdateIntents.openUnknownSourcesSettings(this@MainActivity)
-                                    },
-                                )
-                            }
-                        } else {
-                            // Error without release context = check failure; retry the check.
-                            kotlinx.coroutines.MainScope().launch { container.updates.check(manual = true) }
-                        }
-                    },
-                    onOpenSystemInstaller = { apk: File -> UpdateIntents.installApk(this, apk) },
-                    onOpenUnknownSources = { UpdateIntents.openUnknownSourcesSettings(this) },
-                )
             }
         }
     }
