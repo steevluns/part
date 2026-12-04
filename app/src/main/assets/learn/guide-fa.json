@@ -5682,11 +5682,6 @@
       "actions": [
         {
           "kind": "settings",
-          "target": "UPDATES",
-          "label": "به روز رسانی ها را باز کنید"
-        },
-        {
-          "kind": "settings",
           "target": "SETUP",
           "label": "بررسی تنظیمات"
         },
