@@ -5682,11 +5682,6 @@
       "actions": [
         {
           "kind": "settings",
-          "target": "UPDATES",
-          "label": "Open Updates"
-        },
-        {
-          "kind": "settings",
           "target": "SETUP",
           "label": "Review Setup"
         },
