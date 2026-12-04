@@ -593,7 +593,6 @@ private fun SettingsScreenContent(
                             SettingsBackupSection(container)
                             ChatsBackupSection(container)
                         }
-                        SettingsPage.UPDATES -> UpdatesCard(container)
                         SettingsPage.SYNC -> com.androidharness.app.ui.transfer.SyncSettingsSection(container)
                         SettingsPage.FTP_SERVER -> com.androidharness.app.ui.transfer.FtpServerSection(container)
                         SettingsPage.ABOUT -> AboutSection(container)
@@ -2738,69 +2737,6 @@ private fun DropdownSetting(
                             expanded = false
                         },
                     )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun UpdatesCard(container: AppContainer) {
-    val uiContext = androidx.compose.ui.platform.LocalContext.current
-    val step by container.updates.step.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
-    val version = remember(container) { appVersionLabel(container.appContext) }
-    SettingsPanel(Modifier.fillMaxWidth().settingsAnchor(R.string.settings_page_updates_title)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    Icons.Rounded.SystemUpdate,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp),
-                )
-                Spacer(Modifier.width(10.dp))
-                Text(stringResource(R.string.settings_page_updates_title), style = MaterialTheme.typography.titleSmall)
-            }
-            Text(
-                uiContext.getString(R.string.ui_current_version_checks_github_releases_for_newer, (version).toString()),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            UpdateInstallationChoice(container)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Button(
-                    onClick = { scope.launch { container.updates.check(manual = true) } },
-                    enabled = step !is com.androidharness.app.data.update.UpdateManager.Step.Checking &&
-                        step !is com.androidharness.app.data.update.UpdateManager.Step.Downloading,
-                ) {
-                    if (step is com.androidharness.app.data.update.UpdateManager.Step.Checking) {
-                        androidx.compose.material3.LoadingIndicator(Modifier.size(22.dp), color = androidx.compose.material3.LocalContentColor.current)
-                        Spacer(Modifier.width(8.dp))
-                    }
-                    Text(if (step is com.androidharness.app.data.update.UpdateManager.Step.Checking) uiContext.getString(R.string.ui_checking) else uiContext.getString(R.string.settings_search_updates_title))
-                }
-                when (val s = step) {
-                    is com.androidharness.app.data.update.UpdateManager.Step.UpToDate -> {
-                        Spacer(Modifier.width(12.dp))
-                        Icon(
-                            Icons.Rounded.CheckCircle,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.settings_updates_uptodate), style = MaterialTheme.typography.labelMedium)
-                    }
-                    is com.androidharness.app.data.update.UpdateManager.Step.Available -> {
-                        Spacer(Modifier.width(12.dp))
-                        Text(
-                            uiContext.getString(R.string.ui_available_see_the_dialog, (s.release.tag).toString()),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    else -> {}
                 }
             }
         }
