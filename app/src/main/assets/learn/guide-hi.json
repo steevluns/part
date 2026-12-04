@@ -5682,11 +5682,6 @@
       "actions": [
         {
           "kind": "settings",
-          "target": "UPDATES",
-          "label": "अपडेट खोलें"
-        },
-        {
-          "kind": "settings",
           "target": "SETUP",
           "label": "समीक्षा सेटअप"
         },
