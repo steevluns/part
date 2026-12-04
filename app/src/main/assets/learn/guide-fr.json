@@ -5682,11 +5682,6 @@
       "actions": [
         {
           "kind": "settings",
-          "target": "UPDATES",
-          "label": "Ouvrir les mises à jour"
-        },
-        {
-          "kind": "settings",
           "target": "SETUP",
           "label": "Vérifier la configuration"
         },
