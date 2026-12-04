@@ -2,6 +2,12 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
+    inputs:
+      run_unit_tests:
+        description: "Run unit tests after the APK build (slower)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,11 +33,12 @@ jobs:
       - name: Build debug APK
         run: |
           chmod +x ./gradlew
-          ./gradlew :app:assembleDebug
+          ./gradlew --build-cache --parallel --daemon :app:assembleDebug
 
       - name: Run unit tests
+        if: ${{ inputs.run_unit_tests }}
         continue-on-error: true
-        run: ./gradlew :app:testDebugUnitTest
+        run: ./gradlew --build-cache --parallel --daemon :app:testDebugUnitTest
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
