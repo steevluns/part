@@ -137,6 +137,8 @@ class SettingsNavigationTest {
         assertEquals(SettingsPage.MODELS, settingsDeepLink("planning"))
         assertEquals(SettingsPage.VOICE, settingsDeepLink("voice"))
         assertNull(settingsDeepLink("unknown"))
+        assertNull(settingsDeepLink("updates"))
+        assertTrue(matchingSettingsPages("GitHub Releases newer version", settingsTestStrings()).isEmpty())
     }
     @Test
     fun `Chinese labels and English keywords find the same control`() {
