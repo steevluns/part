@@ -5682,11 +5682,6 @@
       "actions": [
         {
           "kind": "settings",
-          "target": "UPDATES",
-          "label": "Buksan ang Mga Update"
-        },
-        {
-          "kind": "settings",
           "target": "SETUP",
           "label": "Review Setup"
         },
