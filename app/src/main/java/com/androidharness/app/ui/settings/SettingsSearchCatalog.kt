@@ -470,13 +470,6 @@ internal val settingsControlEntries: List<SettingsSearchEntry> = listOfNotNull(
         anchor = R.string.settings_backup_chat_backup,
     ),
     SettingsSearchEntry(
-        R.string.settings_search_updates_title,
-        R.string.settings_search_updates_desc,
-        SettingsPage.UPDATES,
-        "version update release download",
-        anchor = R.string.settings_page_updates_title,
-    ),
-    SettingsSearchEntry(
         R.string.settings_search_license_title,
         R.string.settings_search_license_desc,
         SettingsPage.ABOUT,
